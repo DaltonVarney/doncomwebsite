@@ -1,54 +1,44 @@
-import { users, type User, type InsertUser } from "@shared/schema";
-import { type Subscriber, type InsertSubscriber } from "@shared/schema";
-
-// modify the interface with any CRUD methods
-// you might need
+import { drizzle } from "drizzle-orm/node-postgres";
+import { subscribers, type Subscriber, type InsertSubscriber } from "@shared/schema";
+import { Pool } from "pg";
 
 export interface IStorage {
-  getUser(id: number): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
   createSubscriber(subscriber: InsertSubscriber): Promise<Subscriber>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<number, User>;
-  private subscribers: Map<number, Subscriber>;
-  private currentId: number;
+export class PostgresStorage implements IStorage {
+  private static pool: Pool;
+  private static db: ReturnType<typeof drizzle>;
 
   constructor() {
-    this.users = new Map();
-    this.subscribers = new Map();
-    this.currentId = 1;
-  }
+    if (!PostgresStorage.pool) {
+      PostgresStorage.pool = new Pool({
+        connectionString: process.env.DATABASE_URL,
+        max: 20, // Maximum number of clients in the pool
+        idleTimeoutMillis: 30000, // Close idle clients after 30 seconds
+        connectionTimeoutMillis: 2000, // Return an error after 2 seconds if connection could not be established
+      });
 
-  async getUser(id: number): Promise<User | undefined> {
-    return this.users.get(id);
-  }
+      PostgresStorage.pool.on('error', (err) => {
+        console.error('Unexpected error on idle client', err);
+      });
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = this.currentId++;
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+      PostgresStorage.db = drizzle(PostgresStorage.pool);
+    }
   }
 
   async createSubscriber(insertSubscriber: InsertSubscriber): Promise<Subscriber> {
-    const id = this.currentId++;
-    const subscriber: Subscriber = { 
-      id,
-      email: insertSubscriber.email,
-      createdAt: new Date()
-    };
-    this.subscribers.set(id, subscriber);
-    return subscriber;
+    try {
+      const [subscriber] = await PostgresStorage.db.insert(subscribers)
+        .values(insertSubscriber)
+        .returning();
+      return subscriber;
+    } catch (error) {
+      console.error('Error creating subscriber:', error);
+      throw error;
+    }
   }
 }
 
-export const storage = new MemStorage();
+// Singleton instance
+export const storage = new PostgresStorage();

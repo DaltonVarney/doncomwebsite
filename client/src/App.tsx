@@ -3,10 +3,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
 import Navbar from "@/components/layout/Navbar";
-import Home from "@/pages/Home";
-import Timeline from "@/pages/Timeline";
-import Evidence from "@/pages/Evidence";
-import FAQ from "@/pages/FAQ";
+import { Home, Timeline, Evidence, FAQ } from "@/pages";
 import NotFound from "@/pages/not-found";
 
 function Router() {

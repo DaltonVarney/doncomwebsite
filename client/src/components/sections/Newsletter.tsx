@@ -26,7 +26,9 @@ export default function Newsletter() {
 
   const mutation = useMutation({
     mutationFn: async (email: string) => {
-      await apiRequest("POST", "/api/subscribe", { email });
+      const res = await apiRequest("POST", "/api/subscribe", { email });
+      if (!res.ok) throw new Error('Failed to subscribe');
+      return res.json();
     },
     onSuccess: () => {
       toast({
@@ -38,11 +40,13 @@ export default function Newsletter() {
     onError: () => {
       toast({
         title: "Error",
-        description: "Failed to subscribe. Please try again.",
+        description: "Failed to subscribe. Please try again later.",
         variant: "destructive",
       });
     },
   });
+
+  const onSubmit = form.handleSubmit((data) => mutation.mutate(data.email));
 
   return (
     <div className="bg-accent py-12">
@@ -54,7 +58,7 @@ export default function Newsletter() {
 
         <Form {...form}>
           <form
-            onSubmit={form.handleSubmit((data) => mutation.mutate(data.email))}
+            onSubmit={onSubmit}
             className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto"
           >
             <FormField
@@ -78,7 +82,7 @@ export default function Newsletter() {
               className="bg-primary"
               disabled={mutation.isPending}
             >
-              Subscribe
+              {mutation.isPending ? "Subscribing..." : "Subscribe"}
             </Button>
           </form>
         </Form>
