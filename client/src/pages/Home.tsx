@@ -33,9 +33,9 @@ export default function Home() {
       <Hero />
       
       <section className="container mx-auto px-4 py-16">
-        <h2 className="text-3xl font-bold text-center mb-12">Key Points</h2>
+        <h2 className="text-3xl font-bold text-center mb-12">Evidence Categories</h2>
         
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 gap-8">
           {keyPoints.map((point) => (
             <Link href={point.href} key={point.title}>
               <Card className="cursor-pointer hover:bg-accent/10 transition-colors">

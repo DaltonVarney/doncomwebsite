@@ -50,25 +50,18 @@ export default function Navbar() {
                   </Link>
                 </NavigationMenuItem>
 
-                <NavigationMenuItem>
-                  <NavigationMenuTrigger>Evidence</NavigationMenuTrigger>
-                  <NavigationMenuContent>
-                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2">
-                      {evidenceLinks.map((link) => (
-                        <li key={link.href}>
-                          <Link href={link.href}>
-                            <NavigationMenuLink className={cn(
-                              "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-                              location === link.href && "bg-accent"
-                            )}>
-                              {link.label}
-                            </NavigationMenuLink>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </NavigationMenuContent>
-                </NavigationMenuItem>
+                {evidenceLinks.map((link) => (
+                  <NavigationMenuItem key={link.href}>
+                    <Link href={link.href}>
+                      <NavigationMenuLink className={cn(
+                        "px-4 py-2 hover:text-accent-foreground",
+                        location === link.href && "font-semibold"
+                      )}>
+                        {link.label}
+                      </NavigationMenuLink>
+                    </Link>
+                  </NavigationMenuItem>
+                ))}
 
                 <NavigationMenuItem>
                   <Link href="/timeline">
