@@ -27,7 +27,7 @@ export default function HomeTimeline() {
       if (containerRef.current) {
         setDimensions({
           width: containerRef.current.offsetWidth,
-          height: 400, // Fixed height for home page version
+          height: 500, // Increased height for home page version to show more events
         });
       }
     };
@@ -71,52 +71,255 @@ export default function HomeTimeline() {
     other: "bg-gray-100 text-gray-800 hover:bg-gray-100"
   };
 
-  // Create a subset of key events for the home page
-  const keyEvents = [
-    // Key 2017 Events
+  // Complete list of events - same as the main timeline
+  const events = [
+    // 2017 Events
+    {
+      date: "January 20, 2017",
+      title: "Trump Inauguration and Emoluments Concerns Begin",
+      description: "From day one of his presidency, Trump refused to divest from his businesses, raising concerns about violations of the Constitution's Emoluments Clauses, which prohibit a president from accepting payments or benefits from foreign or domestic governments.",
+      category: "financial"
+    },
+    {
+      date: "January 27, 2017",
+      title: "First Muslim Ban Executive Order",
+      description: "Trump signed Executive Order 13769, restricting travel from seven Muslim-majority countries. This raised concerns about abuse of executive power and discriminatory intent based on religion.",
+      category: "abuse"
+    },
+    {
+      date: "February 13, 2017",
+      title: "Firing of Michael Flynn",
+      description: "National Security Advisor Michael Flynn resigned after it was revealed he lied about communications with the Russian ambassador. Trump later allegedly asked FBI Director James Comey to drop the investigation into Flynn.",
+      category: "obstruction"
+    },
     {
       date: "May 9, 2017",
       title: "Firing of FBI Director James Comey",
-      description: "Trump fired FBI Director James Comey, who was leading the investigation into Russian interference in the 2016 election and possible collusion with the Trump campaign.",
+      description: "Trump fired FBI Director James Comey, who was leading the investigation into Russian interference in the 2016 election and possible collusion with the Trump campaign. Trump later admitted on national television that he considered 'this Russia thing' when deciding to fire Comey.",
       category: "obstruction"
     },
-    // Key 2019 Events
+    {
+      date: "May 17, 2017",
+      title: "Appointment of Special Counsel Robert Mueller",
+      description: "Deputy Attorney General Rod Rosenstein appointed Robert Mueller as Special Counsel to investigate Russian interference in the 2016 election and related matters, including potential obstruction of justice by President Trump.",
+      category: "obstruction"
+    },
+    {
+      date: "June 2017",
+      title: "Attempted Firing of Special Counsel Mueller",
+      description: "Trump allegedly ordered White House Counsel Don McGahn to fire Special Counsel Robert Mueller. McGahn refused and threatened to resign, preventing the firing. This incident was later detailed in the Mueller Report as potential obstruction of justice.",
+      category: "obstruction"
+    },
+    {
+      date: "July 2017",
+      title: "Trump Tower Meeting Misleading Statement",
+      description: "Trump reportedly dictated a misleading statement about the purpose of the June 2016 Trump Tower meeting between campaign officials and Russians, falsely claiming it was primarily about adoptions rather than obtaining damaging information on Hillary Clinton.",
+      category: "obstruction"
+    },
+    {
+      date: "August 2017",
+      title: "Pardon of Sheriff Joe Arpaio",
+      description: "Trump pardoned former Sheriff Joe Arpaio, who had been convicted of criminal contempt for defying a court order to stop racially profiling Latinos. This raised concerns about abuse of the pardon power to undermine the judicial process.",
+      category: "abuse"
+    },
+    {
+      date: "December 2017",
+      title: "Tax Cut and Jobs Act Potential Conflicts",
+      description: "The tax legislation signed by Trump included provisions that personally benefited him and his family's real estate businesses, raising concerns about self-dealing and conflicts of interest.",
+      category: "financial"
+    },
+
+    // 2018 Events
+    {
+      date: "April 9, 2018",
+      title: "FBI Raid on Michael Cohen's Office",
+      description: "The FBI raided the office of Trump's personal attorney Michael Cohen as part of an investigation into campaign finance violations related to hush money payments to women who alleged affairs with Trump.",
+      category: "financial"
+    },
+    {
+      date: "May 8, 2018",
+      title: "Withdrawal from Iran Nuclear Deal",
+      description: "Trump withdrew from the Iran nuclear deal against the advice of allies and his own national security team, raising questions about whether personal financial interests with countries opposed to the deal influenced the decision.",
+      category: "abuse"
+    },
+    {
+      date: "June 2018",
+      title: "Family Separation Policy at Border",
+      description: "The Trump administration implemented a 'zero tolerance' immigration policy that resulted in the separation of thousands of children from their parents at the southern border, which multiple courts later ruled violated rights and laws.",
+      category: "abuse"
+    },
+    {
+      date: "July 16, 2018",
+      title: "Helsinki Summit with Putin",
+      description: "At a summit in Helsinki, Trump publicly sided with Russian President Vladimir Putin over U.S. intelligence agencies regarding Russian interference in the 2016 election, raising concerns about loyalty to foreign interests over national security.",
+      category: "other"
+    },
+    {
+      date: "August 21, 2018",
+      title: "Michael Cohen Guilty Plea",
+      description: "Trump's former attorney Michael Cohen pleaded guilty to campaign finance violations, tax fraud, and bank fraud. He testified under oath that Trump directed him to make illegal hush money payments to influence the 2016 election.",
+      category: "financial"
+    },
+    {
+      date: "November 7, 2018",
+      title: "Firing of Attorney General Jeff Sessions",
+      description: "Trump forced out Attorney General Jeff Sessions, who had recused himself from the Russia investigation, and appointed Matthew Whitaker as Acting Attorney General, raising concerns about interference with the Mueller investigation.",
+      category: "obstruction"
+    },
+    {
+      date: "December 18, 2018",
+      title: "Trump Foundation Dissolution",
+      description: "The Trump Foundation agreed to dissolve under judicial supervision after a lawsuit by the New York Attorney General alleged a 'shocking pattern of illegality,' including self-dealing and coordination with the Trump campaign.",
+      category: "financial"
+    },
+
+    // 2019 Events
+    {
+      date: "March 22, 2019",
+      title: "Mueller Report Completion",
+      description: "Special Counsel Robert Mueller completed his investigation and submitted his report, which documented at least 10 potential instances of obstruction of justice by President Trump, though it did not make a determination on whether criminal charges were warranted due to DOJ policy.",
+      category: "obstruction"
+    },
+    {
+      date: "April 18, 2019",
+      title: "Mueller Report Release",
+      description: "A redacted version of the Mueller Report was released to the public. The report stated it 'does not exonerate' Trump on obstruction of justice and detailed numerous instances where Trump attempted to impede the investigation.",
+      category: "obstruction"
+    },
     {
       date: "July 25, 2019",
       title: "Trump-Zelensky Phone Call",
-      description: "Trump asked Ukrainian President Zelensky for 'a favor,' requesting investigations into political rival Joe Biden while withholding military aid to Ukraine.",
+      description: "Trump had a phone call with Ukrainian President Volodymyr Zelensky in which he asked for 'a favor,' requesting investigations into political rival Joe Biden and his son while withholding congressionally approved military aid to Ukraine.",
+      category: "abuse"
+    },
+    {
+      date: "August 12, 2019",
+      title: "Whistleblower Complaint Filed",
+      description: "A whistleblower from the intelligence community filed a complaint regarding Trump's conduct on the July 25 call with President Zelensky, alleging abuse of power for personal political gain.",
+      category: "abuse"
+    },
+    {
+      date: "September 24, 2019",
+      title: "First Impeachment Inquiry Announced",
+      description: "Speaker of the House Nancy Pelosi announced a formal impeachment inquiry into President Trump regarding his conduct with Ukraine, focusing on abuse of power and obstruction of Congress.",
+      category: "abuse"
+    },
+    {
+      date: "October-November 2019",
+      title: "Impeachment Inquiry Hearings",
+      description: "The House Intelligence and Judiciary Committees conducted public hearings with key witnesses testifying about Trump's actions regarding Ukraine, including diplomats, national security officials, and other government employees.",
       category: "abuse"
     },
     {
       date: "December 18, 2019",
       title: "First Impeachment by House",
-      description: "The House of Representatives approved two articles of impeachment against President Trump: abuse of power and obstruction of Congress.",
+      description: "The House of Representatives approved two articles of impeachment against President Trump: abuse of power (230-197) and obstruction of Congress (229-198), making him the third president in U.S. history to be impeached.",
       category: "abuse"
     },
-    // Key January 6th Events
+
+    // 2020 Events
     {
-      date: "January 6, 2021",
+      date: "January 16-February 5, 2020",
+      title: "Senate Impeachment Trial",
+      description: "The Senate conducted an impeachment trial of President Trump. Republicans blocked witnesses and new evidence, and on February 5, the Senate acquitted Trump on both articles, with only Senator Mitt Romney voting to convict on the abuse of power charge.",
+      category: "abuse"
+    },
+    {
+      date: "February 11, 2020",
+      title: "Roger Stone Sentencing Interference",
+      description: "The Department of Justice, under Attorney General William Barr, overrode career prosecutors' sentencing recommendation for Trump associate Roger Stone after Trump tweeted criticism of the recommendation, leading to the resignation of all four prosecutors from the case.",
+      category: "obstruction"
+    },
+    {
+      date: "May 18, 2020",
+      title: "Firing of State Department Inspector General",
+      description: "Trump fired State Department Inspector General Steve Linick, who had been investigating Secretary of State Mike Pompeo and a Saudi arms deal that bypassed congressional approval, raising concerns about retaliatory firings and obstruction.",
+      category: "obstruction"
+    },
+    {
+      date: "June 1, 2020",
+      title: "Lafayette Square Incident",
+      description: "Peaceful protesters were forcibly cleared from Lafayette Square near the White House with tear gas and rubber bullets so Trump could stage a photo opportunity at St. John's Church, raising concerns about abuse of power and violation of First Amendment rights.",
+      category: "abuse"
+    },
+    {
+      date: "June 19, 2020",
+      title: "Firing of Southern District of NY US Attorney",
+      description: "Trump fired U.S. Attorney Geoffrey Berman of the Southern District of New York, who was overseeing investigations into Trump associates and had refused to resign when initially asked, raising concerns about obstruction of ongoing investigations.",
+      category: "obstruction"
+    },
+    {
+      date: "July 10, 2020",
+      title: "Commutation of Roger Stone's Sentence",
+      description: "Trump commuted the sentence of longtime associate Roger Stone, who had been convicted of lying to Congress and witness tampering related to the Russia investigation, raising concerns about abuse of pardon power to protect allies and obstruct justice.",
+      category: "obstruction"
+    },
+    {
+      date: "November 3, 2020",
+      title: "Presidential Election",
+      description: "Joe Biden defeated Trump in the presidential election. Trump immediately began making false claims of election fraud and launched efforts to overturn the results in multiple states.",
+      category: "other"
+    },
+    {
+      date: "November-December 2020",
+      title: "Attempts to Overturn Election Results",
+      description: "Trump and his allies filed over 60 lawsuits challenging election results (nearly all were dismissed), pressured state officials to 'find' votes, and attempted to have state legislatures appoint alternate electors to the Electoral College.",
+      category: "abuse"
+    },
+    {
+      date: "December 19, 2020",
+      title: "Trump Calls for January 6 Protest",
+      description: "Trump tweeted: 'Big protest in D.C. on January 6th. Be there, will be wild!' This call to action is cited as a key moment in mobilizing supporters for what would become the Capitol insurrection.",
+      category: "january6"
+    },
+    {
+      date: "January 2, 2021",
+      title: "Georgia Phone Call",
+      description: "Trump called Georgia Secretary of State Brad Raffensperger and pressured him to 'find 11,780 votes' to overturn Georgia's election results. The call was recorded and later released to the public.",
+      category: "abuse"
+    },
+
+    // January 6th Events in Detail
+    {
+      date: "January 6, 2021 (Morning)",
+      title: "Trump's 'Save America' Rally Speech",
+      description: "Trump addressed supporters at the Ellipse, telling them to 'fight like hell' and to march to the Capitol where Congress was certifying the Electoral College votes. He made statements like 'if you don't fight like hell, you're not going to have a country anymore.'",
+      category: "january6"
+    },
+    {
+      date: "January 6, 2021 (Afternoon)",
       title: "Capitol Insurrection",
-      description: "Thousands of Trump supporters stormed the U.S. Capitol, breaching security during the Electoral College certification.",
+      description: "Thousands of Trump supporters stormed the U.S. Capitol, breaching security, assaulting police officers, and forcing the evacuation of Congress during the Electoral College certification. The riot resulted in five deaths and over 140 injured officers.",
+      category: "january6"
+    },
+    {
+      date: "January 6, 2021 (Evening)",
+      title: "Delayed Response to Violence",
+      description: "Despite pleas from lawmakers, staff, and family members, Trump waited hours before issuing a tepid statement asking rioters to go home while still claiming the election was stolen, saying 'We love you. You're very special.'",
+      category: "january6"
+    },
+    {
+      date: "January 7, 2021",
+      title: "Aftermath of Capitol Attack",
+      description: "Trump released a video finally acknowledging that a new administration would take office after Cabinet members reportedly discussed invoking the 25th Amendment to remove him from power.",
       category: "january6"
     },
     {
       date: "January 13, 2021",
       title: "Second Impeachment",
-      description: "The House impeached Trump for 'incitement of insurrection' related to the January 6 Capitol riot, making him the only president to be impeached twice.",
+      description: "The House of Representatives impeached Trump for 'incitement of insurrection' related to the January 6 Capitol riot. The vote was 232-197, with 10 Republicans joining all Democrats in voting to impeach, making him the only president to be impeached twice.",
       category: "january6"
     },
-    // Key Financial Events
     {
-      date: "August 21, 2018",
-      title: "Michael Cohen Guilty Plea",
-      description: "Trump's former attorney Michael Cohen pleaded guilty to campaign finance violations and testified that Trump directed him to make illegal hush money payments.",
-      category: "financial"
-    },
+      date: "February 13, 2021",
+      title: "Second Senate Acquittal",
+      description: "The Senate voted to acquit Trump in his second impeachment trial. The vote was 57-43, falling short of the two-thirds majority needed for conviction, though it was the most bipartisan impeachment vote in U.S. history with 7 Republicans voting to convict.",
+      category: "january6"
+    }
   ];
 
   // Sort events chronologically
-  const sortedEvents = [...keyEvents].sort((a, b) => 
+  const sortedEvents = [...events].sort((a, b) => 
     new Date(a.date).getTime() - new Date(b.date).getTime()
   );
 
@@ -206,16 +409,16 @@ export default function HomeTimeline() {
       <div 
         ref={containerRef} 
         className="rounded-md border overflow-hidden"
-        style={{ height: dimensions.height || 400 }}
+        style={{ height: dimensions.height || 500 }}
       >
         {dimensions.width > 0 && (
           <List
             className="timeline-list p-4"
-            height={dimensions.height || 400}
+            height={dimensions.height || 500}
             width={dimensions.width || 800}
             itemCount={filteredEvents.length}
-            itemSize={200} // Smaller cards for home page
-            overscanCount={2}
+            itemSize={180} // Smaller cards for better fit on the home page
+            overscanCount={3}
             itemData={filteredEvents}
           >
             {EventCard}
