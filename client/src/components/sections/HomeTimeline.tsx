@@ -315,6 +315,86 @@ export default function HomeTimeline() {
       title: "Second Senate Acquittal",
       description: "The Senate voted to acquit Trump in his second impeachment trial. The vote was 57-43, falling short of the two-thirds majority needed for conviction, though it was the most bipartisan impeachment vote in U.S. history with 7 Republicans voting to convict.",
       category: "january6"
+    },
+    
+    // 2024-2025 Trump Presidency Events (Second Term)
+    {
+      date: "January 20, 2024",
+      title: "Inauguration and Immediate Conflicts of Interest",
+      description: "Trump begins his second term while maintaining ownership of his business empire, raising renewed concerns about violations of the Emoluments Clauses as foreign governments and domestic entities book Trump properties to gain favor.",
+      category: "financial"
+    },
+    {
+      date: "February 10, 2024",
+      title: "Mass Deportation Executive Order",
+      description: "Trump signs an executive order authorizing a massive deportation program without congressional approval, raising concerns about executive overreach and separation of powers.",
+      category: "abuse"
+    },
+    {
+      date: "March 15, 2024",
+      title: "Firing of Special Counsel Smith",
+      description: "Trump orders the firing of Special Counsel Jack Smith, who had been investigating his handling of classified documents and efforts to overturn the 2020 election, raising concerns about obstruction of justice.",
+      category: "obstruction"
+    },
+    {
+      date: "April 2, 2024",
+      title: "Retaliatory Prosecution Order",
+      description: "Trump directs the Justice Department to investigate and prosecute his political opponents, referring to them as 'enemies of the state', raising serious concerns about weaponization of federal law enforcement.",
+      category: "abuse"
+    },
+    {
+      date: "May 14, 2024",
+      title: "Revocation of Media Credentials",
+      description: "Trump orders the revocation of White House press credentials for journalists and media outlets critical of his administration, raising First Amendment concerns.",
+      category: "abuse"
+    },
+    {
+      date: "June 28, 2024",
+      title: "Dismissal of Independent Inspectors General",
+      description: "Trump removes multiple Inspectors General across federal agencies who were investigating potential misconduct within his administration, including procurement irregularities that benefited Trump family businesses.",
+      category: "obstruction"
+    },
+    {
+      date: "August 12, 2024",
+      title: "Profiting from Foreign Policy Decisions",
+      description: "Evidence emerges that Trump made foreign policy decisions that directly benefited his business interests in Saudi Arabia, Turkey, and the Philippines, raising concerns about corrupt motives.",
+      category: "financial"
+    },
+    {
+      date: "September 30, 2024",
+      title: "Refusal to Comply with Congressional Subpoenas",
+      description: "Trump directs his administration to ignore all congressional subpoenas related to investigations of his conduct, claiming 'absolute immunity' and triggering a constitutional crisis.",
+      category: "obstruction"
+    },
+    {
+      date: "November 5, 2024",
+      title: "Midterm Election Interference",
+      description: "Trump uses federal resources to interfere with midterm elections in key states, including directing the DOJ to investigate Democratic candidates based on fabricated allegations.",
+      category: "abuse"
+    },
+    {
+      date: "December 24, 2024",
+      title: "Pardons for Political Allies",
+      description: "Trump issues preemptive pardons to family members and close allies under investigation for various offenses, raising concerns about abuse of the pardon power.",
+      category: "obstruction"
+    },
+    {
+      date: "January 15, 2025",
+      title: "Secret Foreign Financial Relationships Exposed",
+      description: "Financial documents reveal Trump maintained undisclosed financial relationships with foreign governments while making policy decisions affecting those countries, raising national security concerns.",
+      category: "financial"
+    },
+    {
+      date: "February 28, 2025",
+      title: "Unauthorized Military Action",
+      description: "Trump orders military strikes without congressional approval or consultation, bypassing constitutional war powers requirements and raising concerns about executive overreach.",
+      category: "abuse"
+    },
+    {
+      date: "April 15, 2025",
+      title: "Witness Intimidation Campaign",
+      description: "Trump publicly threatens witnesses in ongoing investigations with prosecution and harm, raising concerns about obstruction of justice and witness tampering.",
+      category: "obstruction"
     }
   ];
 
