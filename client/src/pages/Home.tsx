@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import Hero from "@/components/sections/Hero";
 import Newsletter from "@/components/sections/Newsletter";
+import HomeTimeline from "@/components/sections/HomeTimeline";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
@@ -48,8 +49,13 @@ export default function Home() {
           ))}
         </div>
       </section>
-
-      <Separator />
+      
+      <Separator className="my-8" />
+      
+      {/* Add the timeline component */}
+      <HomeTimeline />
+      
+      <Separator className="my-8" />
       <Newsletter />
     </div>
   );
