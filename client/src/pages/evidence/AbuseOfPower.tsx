@@ -1,16 +1,34 @@
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Link } from "wouter";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { 
+  Landmark, 
+  ChevronLeft, 
+  ExternalLink, 
+  Phone, 
+  Building, 
+  AlertCircle, 
+  Globe
+} from "lucide-react";
 import EvidenceModal from "@/components/sections/EvidenceModal";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Separator } from "@/components/ui/separator";
 
 export default function AbuseOfPower() {
   const [selectedEvidence, setSelectedEvidence] = useState<number | null>(null);
+  const [activeTab, setActiveTab] = useState("all");
 
   const evidenceItems = [
     {
       id: 1,
       title: "Ukraine Phone Call",
       summary: "Soliciting foreign interference in the 2020 election",
+      tag: "impeachment",
+      icon: <Phone className="h-5 w-5 text-amber-500" />,
+      badge: "Impeachment",
+      badgeVariant: "warning",
       details: {
         description: "Detailed examination of the July 25, 2019 phone call",
         content: (
@@ -48,6 +66,10 @@ export default function AbuseOfPower() {
       id: 2,
       title: "Misuse of Federal Agencies",
       summary: "Political weaponization of government departments",
+      tag: "agencies",
+      icon: <Building className="h-5 w-5 text-blue-500" />,
+      badge: "Federal Agencies",
+      badgeVariant: "default",
       details: {
         description: "Documented instances of misusing federal powers for political purposes",
         content: (
@@ -88,6 +110,10 @@ export default function AbuseOfPower() {
       id: 3,
       title: "Hatch Act Violations",
       summary: "Systematic violations of federal ethics law",
+      tag: "ethics",
+      icon: <AlertCircle className="h-5 w-5 text-red-500" />,
+      badge: "Ethics Violations",
+      badgeVariant: "destructive",
       details: {
         description: "Record of Hatch Act violations within the Trump administration",
         content: (
@@ -127,6 +153,10 @@ export default function AbuseOfPower() {
       id: 4,
       title: "Foreign Policy Manipulation",
       summary: "Using foreign policy for personal political benefit",
+      tag: "foreign",
+      icon: <Globe className="h-5 w-5 text-green-500" />,
+      badge: "Foreign Policy",
+      badgeVariant: "outline",
       details: {
         description: "Examples of foreign policy decisions driven by personal rather than national interests",
         content: (
@@ -167,21 +197,82 @@ export default function AbuseOfPower() {
     },
   ];
 
+  // Filter evidence items based on active tab
+  const filteredEvidence = activeTab === "all" 
+    ? evidenceItems 
+    : evidenceItems.filter(item => item.tag === activeTab);
+
   return (
     <div className="container mx-auto px-4 py-12">
-      <h1 className="text-4xl font-bold mb-8">Abuse of Power Evidence</h1>
+      <div className="flex items-center gap-2 mb-6">
+        <Link href="/evidence">
+          <Button variant="ghost" size="sm" className="gap-1">
+            <ChevronLeft className="h-4 w-4" /> Back to Categories
+          </Button>
+        </Link>
+      </div>
+      
+      <div className="max-w-3xl mx-auto mb-12">
+        <div className="flex items-center gap-3 mb-4">
+          <Landmark className="h-8 w-8 text-purple-500" />
+          <h1 className="text-4xl font-bold">Abuse of Power Evidence</h1>
+        </div>
+        <p className="text-lg text-muted-foreground mb-6">
+          Evidence of the misuse of presidential authority for personal gain, including 
+          improper influence over federal agencies, violations of ethics laws, and foreign 
+          policy decisions driven by personal rather than national interests.
+        </p>
+
+        <div className="flex justify-between items-center">
+          <Tabs defaultValue="all" className="w-[400px]" onValueChange={setActiveTab}>
+            <TabsList>
+              <TabsTrigger value="all">All Evidence</TabsTrigger>
+              <TabsTrigger value="impeachment">Impeachment</TabsTrigger>
+              <TabsTrigger value="agencies">Agencies</TabsTrigger>
+              <TabsTrigger value="ethics">Ethics</TabsTrigger>
+            </TabsList>
+          </Tabs>
+          
+          <a 
+            href="https://www.congress.gov/116/crpt/hrpt346/CRPT-116hrpt346.pdf" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="flex items-center gap-1 text-sm text-blue-600 hover:underline"
+          >
+            <ExternalLink className="h-3 w-3" /> House Impeachment Report
+          </a>
+        </div>
+        
+        <Separator className="my-6" />
+      </div>
+
       <div className="grid md:grid-cols-2 gap-6">
-        {evidenceItems.map((item) => (
-          <Card key={item.id} className="hover:shadow-lg transition-shadow">
-            <CardHeader>
-              <CardTitle>{item.title}</CardTitle>
+        {filteredEvidence.map((item) => (
+          <Card key={item.id} className="overflow-hidden hover:shadow-lg transition-all border-l-4 border-l-primary">
+            <CardHeader className="flex flex-row items-center gap-3 pb-2">
+              <div className="p-2 rounded-full bg-primary/10">
+                {item.icon}
+              </div>
+              <div>
+                <CardTitle className="text-xl">{item.title}</CardTitle>
+                <div className="flex items-center gap-2 mt-1">
+                  <Badge variant={item.badgeVariant as any}>{item.badge}</Badge>
+                </div>
+              </div>
             </CardHeader>
             <CardContent>
-              <p className="mb-4">{item.summary}</p>
-              <Button onClick={() => setSelectedEvidence(item.id)}>
-                View Details
-              </Button>
+              <CardDescription className="text-base mb-4">
+                {item.summary}
+              </CardDescription>
             </CardContent>
+            <CardFooter className="bg-muted/30 pt-3">
+              <Button 
+                onClick={() => setSelectedEvidence(item.id)}
+                className="w-full"
+              >
+                View Detailed Evidence
+              </Button>
+            </CardFooter>
           </Card>
         ))}
       </div>

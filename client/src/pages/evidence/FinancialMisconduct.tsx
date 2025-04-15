@@ -1,16 +1,34 @@
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Link } from "wouter";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { 
+  DollarSign, 
+  ChevronLeft, 
+  ExternalLink, 
+  Building, 
+  LandPlot, 
+  Receipt, 
+  HeartHandshake
+} from "lucide-react";
 import EvidenceModal from "@/components/sections/EvidenceModal";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Separator } from "@/components/ui/separator";
 
 export default function FinancialMisconduct() {
   const [selectedEvidence, setSelectedEvidence] = useState<number | null>(null);
+  const [activeTab, setActiveTab] = useState("all");
 
   const evidenceItems = [
     {
       id: 1,
       title: "New York Fraud Case",
       summary: "Civil fraud findings in business practices",
+      tag: "fraud",
+      icon: <Building className="h-5 w-5 text-red-500" />,
+      badge: "Court Ruling",
+      badgeVariant: "destructive",
       details: {
         description: "Details of the New York Attorney General's fraud case",
         content: (
@@ -59,6 +77,10 @@ export default function FinancialMisconduct() {
       id: 2,
       title: "Emoluments Clause Violations",
       summary: "Constitutional violations through business interests",
+      tag: "constitutional",
+      icon: <LandPlot className="h-5 w-5 text-amber-500" />,
+      badge: "Constitutional",
+      badgeVariant: "warning",
       details: {
         description: "Documentation of Emoluments Clause violations during presidency",
         content: (
@@ -109,6 +131,10 @@ export default function FinancialMisconduct() {
       id: 3,
       title: "Tax Return Findings",
       summary: "Analysis of tax returns and potential irregularities",
+      tag: "taxes",
+      icon: <Receipt className="h-5 w-5 text-blue-500" />,
+      badge: "Congressional",
+      badgeVariant: "default",
       details: {
         description: "Review of Trump's tax returns after years of concealment",
         content: (
@@ -153,6 +179,10 @@ export default function FinancialMisconduct() {
       id: 4,
       title: "Charity Misuse",
       summary: "Improper use of charitable foundation funds",
+      tag: "charity",
+      icon: <HeartHandshake className="h-5 w-5 text-green-500" />,
+      badge: "Foundation",
+      badgeVariant: "outline",
       details: {
         description: "Legal action regarding misuse of Trump Foundation",
         content: (
@@ -199,21 +229,82 @@ export default function FinancialMisconduct() {
     },
   ];
 
+  // Filter evidence items based on active tab
+  const filteredEvidence = activeTab === "all" 
+    ? evidenceItems 
+    : evidenceItems.filter(item => item.tag === activeTab);
+
   return (
     <div className="container mx-auto px-4 py-12">
-      <h1 className="text-4xl font-bold mb-8">Financial Misconduct Evidence</h1>
+      <div className="flex items-center gap-2 mb-6">
+        <Link href="/evidence">
+          <Button variant="ghost" size="sm" className="gap-1">
+            <ChevronLeft className="h-4 w-4" /> Back to Categories
+          </Button>
+        </Link>
+      </div>
+      
+      <div className="max-w-3xl mx-auto mb-12">
+        <div className="flex items-center gap-3 mb-4">
+          <DollarSign className="h-8 w-8 text-green-500" />
+          <h1 className="text-4xl font-bold">Financial Misconduct Evidence</h1>
+        </div>
+        <p className="text-lg text-muted-foreground mb-6">
+          Documentation of financial fraud, emoluments clause violations, tax irregularities, 
+          and misuse of charitable funds. This section presents evidence from court cases, 
+          congressional investigations, and official reports.
+        </p>
+
+        <div className="flex justify-between items-center">
+          <Tabs defaultValue="all" className="w-[400px]" onValueChange={setActiveTab}>
+            <TabsList>
+              <TabsTrigger value="all">All Evidence</TabsTrigger>
+              <TabsTrigger value="fraud">Fraud</TabsTrigger>
+              <TabsTrigger value="taxes">Taxes</TabsTrigger>
+              <TabsTrigger value="charity">Charity</TabsTrigger>
+            </TabsList>
+          </Tabs>
+          
+          <a 
+            href="https://ag.ny.gov/sites/default/files/decision_and_order_4.pdf" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="flex items-center gap-1 text-sm text-blue-600 hover:underline"
+          >
+            <ExternalLink className="h-3 w-3" /> NY Fraud Case Ruling
+          </a>
+        </div>
+        
+        <Separator className="my-6" />
+      </div>
+
       <div className="grid md:grid-cols-2 gap-6">
-        {evidenceItems.map((item) => (
-          <Card key={item.id} className="hover:shadow-lg transition-shadow">
-            <CardHeader>
-              <CardTitle>{item.title}</CardTitle>
+        {filteredEvidence.map((item) => (
+          <Card key={item.id} className="overflow-hidden hover:shadow-lg transition-all border-l-4 border-l-primary">
+            <CardHeader className="flex flex-row items-center gap-3 pb-2">
+              <div className="p-2 rounded-full bg-primary/10">
+                {item.icon}
+              </div>
+              <div>
+                <CardTitle className="text-xl">{item.title}</CardTitle>
+                <div className="flex items-center gap-2 mt-1">
+                  <Badge variant={item.badgeVariant as any}>{item.badge}</Badge>
+                </div>
+              </div>
             </CardHeader>
             <CardContent>
-              <p className="mb-4">{item.summary}</p>
-              <Button onClick={() => setSelectedEvidence(item.id)}>
-                View Details
-              </Button>
+              <CardDescription className="text-base mb-4">
+                {item.summary}
+              </CardDescription>
             </CardContent>
+            <CardFooter className="bg-muted/30 pt-3">
+              <Button 
+                onClick={() => setSelectedEvidence(item.id)}
+                className="w-full"
+              >
+                View Detailed Evidence
+              </Button>
+            </CardFooter>
           </Card>
         ))}
       </div>

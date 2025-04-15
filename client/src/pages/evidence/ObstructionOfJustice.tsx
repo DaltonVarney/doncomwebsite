@@ -1,16 +1,26 @@
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Link } from "wouter";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Shield, ChevronLeft, ExternalLink, File, Ban, UserMinus, Scale } from "lucide-react";
 import EvidenceModal from "@/components/sections/EvidenceModal";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Separator } from "@/components/ui/separator";
 
 export default function ObstructionOfJustice() {
   const [selectedEvidence, setSelectedEvidence] = useState<number | null>(null);
+  const [activeTab, setActiveTab] = useState("all");
 
   const evidenceItems = [
     {
       id: 1,
       title: "Mueller Investigation Interference",
       summary: "Attempts to obstruct the Special Counsel investigation",
+      tag: "investigation",
+      icon: <Shield className="h-5 w-5 text-blue-500" />,
+      badge: "Special Counsel",
+      badgeVariant: "default",
       details: {
         description: "Documented instances of interference with the Mueller investigation",
         content: (
@@ -60,6 +70,10 @@ export default function ObstructionOfJustice() {
       id: 2,
       title: "Document Concealment",
       summary: "Retention and concealment of classified documents",
+      tag: "documents",
+      icon: <File className="h-5 w-5 text-red-500" />,
+      badge: "Criminal Indictment",
+      badgeVariant: "destructive",
       details: {
         description: "Details regarding the handling of classified materials",
         content: (
@@ -104,6 +118,10 @@ export default function ObstructionOfJustice() {
       id: 3,
       title: "Congressional Subpoena Defiance",
       summary: "Systematic obstruction of Congressional oversight",
+      tag: "congress",
+      icon: <Ban className="h-5 w-5 text-amber-500" />,
+      badge: "Congressional",
+      badgeVariant: "warning",
       details: {
         description: "Record of defiance of legitimate Congressional oversight",
         content: (
@@ -153,6 +171,10 @@ export default function ObstructionOfJustice() {
       id: 4,
       title: "Witness Intimidation",
       summary: "Pattern of intimidating witnesses and whistleblowers",
+      tag: "witnesses",
+      icon: <UserMinus className="h-5 w-5 text-purple-500" />,
+      badge: "Intimidation",
+      badgeVariant: "outline",
       details: {
         description: "Evidence of intimidation of witnesses in various proceedings",
         content: (
@@ -201,21 +223,82 @@ export default function ObstructionOfJustice() {
     },
   ];
 
+  // Filter evidence items based on active tab
+  const filteredEvidence = activeTab === "all" 
+    ? evidenceItems 
+    : evidenceItems.filter(item => item.tag === activeTab);
+
   return (
     <div className="container mx-auto px-4 py-12">
-      <h1 className="text-4xl font-bold mb-8">Obstruction of Justice Evidence</h1>
+      <div className="flex items-center gap-2 mb-6">
+        <Link href="/evidence">
+          <Button variant="ghost" size="sm" className="gap-1">
+            <ChevronLeft className="h-4 w-4" /> Back to Categories
+          </Button>
+        </Link>
+      </div>
+      
+      <div className="max-w-3xl mx-auto mb-12">
+        <div className="flex items-center gap-3 mb-4">
+          <Shield className="h-8 w-8 text-blue-500" />
+          <h1 className="text-4xl font-bold">Obstruction of Justice Evidence</h1>
+        </div>
+        <p className="text-lg text-muted-foreground mb-6">
+          Documentation of efforts to interfere with legal investigations, witness intimidation,
+          document concealment, and defiance of congressional oversight. This section details
+          evidence of obstruction across multiple investigations and proceedings.
+        </p>
+
+        <div className="flex justify-between items-center">
+          <Tabs defaultValue="all" className="w-[400px]" onValueChange={setActiveTab}>
+            <TabsList>
+              <TabsTrigger value="all">All Evidence</TabsTrigger>
+              <TabsTrigger value="investigation">Investigation</TabsTrigger>
+              <TabsTrigger value="documents">Documents</TabsTrigger>
+              <TabsTrigger value="witnesses">Witnesses</TabsTrigger>
+            </TabsList>
+          </Tabs>
+          
+          <a 
+            href="https://www.justice.gov/archives/sco/file/1373816/download" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="flex items-center gap-1 text-sm text-blue-600 hover:underline"
+          >
+            <ExternalLink className="h-3 w-3" /> Mueller Report Vol. II
+          </a>
+        </div>
+        
+        <Separator className="my-6" />
+      </div>
+
       <div className="grid md:grid-cols-2 gap-6">
-        {evidenceItems.map((item) => (
-          <Card key={item.id} className="hover:shadow-lg transition-shadow">
-            <CardHeader>
-              <CardTitle>{item.title}</CardTitle>
+        {filteredEvidence.map((item) => (
+          <Card key={item.id} className="overflow-hidden hover:shadow-lg transition-all border-l-4 border-l-primary">
+            <CardHeader className="flex flex-row items-center gap-3 pb-2">
+              <div className="p-2 rounded-full bg-primary/10">
+                {item.icon}
+              </div>
+              <div>
+                <CardTitle className="text-xl">{item.title}</CardTitle>
+                <div className="flex items-center gap-2 mt-1">
+                  <Badge variant={item.badgeVariant as any}>{item.badge}</Badge>
+                </div>
+              </div>
             </CardHeader>
             <CardContent>
-              <p className="mb-4">{item.summary}</p>
-              <Button onClick={() => setSelectedEvidence(item.id)}>
-                View Details
-              </Button>
+              <CardDescription className="text-base mb-4">
+                {item.summary}
+              </CardDescription>
             </CardContent>
+            <CardFooter className="bg-muted/30 pt-3">
+              <Button 
+                onClick={() => setSelectedEvidence(item.id)}
+                className="w-full"
+              >
+                View Detailed Evidence
+              </Button>
+            </CardFooter>
           </Card>
         ))}
       </div>
