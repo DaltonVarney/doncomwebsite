@@ -1,0 +1,13 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#DC2626"/>
+  <rect x="50" y="50" width="1100" height="530" rx="15" fill="#9B1C1C"/>
+  <text x="600" y="200" font-family="Arial, sans-serif" font-size="72" font-weight="bold" text-anchor="middle" fill="white">Impeachment Evidence</text>
+  <text x="600" y="300" font-family="Arial, sans-serif" font-size="36" text-anchor="middle" fill="white">A factual timeline of impeachable events</text>
+  <text x="600" y="400" font-family="Arial, sans-serif" font-size="28" text-anchor="middle" fill="white">During the Trump presidency</text>
+  
+  <g transform="translate(525, 470)">
+    <circle cx="75" cy="0" r="45" fill="white"/>
+    <path d="M75 -30C57.6112 -30 43.5 -15.8888 43.5 1.5C43.5 18.8888 57.6112 33 75 33C92.3888 33 106.5 18.8888 106.5 1.5C106.5 -15.8888 92.3888 -30 75 -30ZM75 -20.25C86.7337 -20.25 96.75 -10.2337 96.75 1.5C96.75 13.2337 86.7337 23.25 75 23.25C63.2663 23.25 53.25 13.2337 53.25 1.5C53.25 -10.2337 63.2663 -20.25 75 -20.25Z" fill="#DC2626"/>
+    <path d="M70.5 -12.75V7.5H85.5V-0.75H75.75V-12.75H70.5Z" fill="#DC2626"/>
+  </g>
+</svg>
