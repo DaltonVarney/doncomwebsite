@@ -33,6 +33,12 @@ export default function Home() {
     <div>
       <Hero />
       
+      {/* Timeline component first */}
+      <HomeTimeline />
+      
+      <Separator className="my-8" />
+      
+      {/* Evidence Categories moved to bottom */}
       <section className="container mx-auto px-4 py-16">
         <h2 className="text-3xl font-bold text-center mb-12">Evidence Categories</h2>
         
@@ -49,11 +55,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-      
-      <Separator className="my-8" />
-      
-      {/* Add the timeline component */}
-      <HomeTimeline />
       
       <Separator className="my-8" />
       <Newsletter />

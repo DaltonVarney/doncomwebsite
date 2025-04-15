@@ -444,7 +444,7 @@ export default function HomeTimeline() {
   );
 
   return (
-    <section className="container mx-auto px-4 py-8">
+    <section className="container mx-auto px-4 py-16">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-3xl font-bold">Key Timeline Events</h2>
         <Link to="/timeline" className="text-blue-600 hover:underline text-sm">
