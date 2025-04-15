@@ -1,8 +1,8 @@
 interface Window {
   spread_shop_config?: {
-    shopName: string;
-    locale: string;
-    prefix: string;
-    baseId: string;
+    shopName: "impeachdon";
+    locale: "us_US";
+    prefix: "https://impeachdon.myspreadshop.com";
+    baseId: "myShop";
   };
 }

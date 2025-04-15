@@ -2,43 +2,43 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ShoppingBag, ChevronLeft } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
+
+// Sample products we could feature in our store
+const products = [
+  {
+    id: 1,
+    name: "Impeachment Watch T-Shirt",
+    price: "$24.99",
+    description: "Show your support with our classic logo tee"
+  },
+  {
+    id: 2,
+    name: "Constitutional Crisis Mug",
+    price: "$14.99",
+    description: "Start your morning with a reminder of democratic principles"
+  },
+  {
+    id: 3,
+    name: "Accountability Matters Hoodie",
+    price: "$39.99",
+    description: "Stay warm while advocating for political responsibility"
+  },
+  {
+    id: 4,
+    name: "Rule of Law Hat",
+    price: "$19.99",
+    description: "A stylish cap highlighting the importance of legal accountability"
+  }
+];
 
 export default function Merchandise() {
-  const spreadshirtContainerRef = useRef<HTMLDivElement>(null);
-  
   useEffect(() => {
-    // Remove any existing script first (to avoid duplicates on re-renders)
-    const existingScript = document.getElementById("spreadshirt-script");
-    if (existingScript) {
-      existingScript.remove();
-    }
+    // Get the correct shop URL from the user's actual Spreadshirt account
+    const shopUrl = "https://shop.spreadshirt.com/impeachmentwatch/";
     
-    // Create the script element
-    const script = document.createElement("script");
-    script.id = "spreadshirt-script";
-    script.async = true;
-    script.src = "https://www.spreadshirt.com/shopfiles/shopclient/shopclient.nocache.js";
-    
-    // Configure the Spreadshirt shop
-    window.spread_shop_config = {
-      shopName: 'impeachmentwatch',
-      locale: 'us_US',
-      prefix: 'https://shop.spreadshirt.com',
-      baseId: 'spreadshirt-container'
-    };
-
-    // Append the script to the document
-    document.body.appendChild(script);
-    
-    // Cleanup on component unmount
-    return () => {
-      if (document.getElementById("spreadshirt-script")) {
-        document.getElementById("spreadshirt-script")?.remove();
-      }
-      // @ts-ignore (removing window property)
-      delete window.spread_shop_config;
-    };
+    // If you want to open this URL for testing
+    // window.open(shopUrl, '_blank');
   }, []);
 
   return (
@@ -62,19 +62,44 @@ export default function Merchandise() {
         </p>
         <Separator className="my-6" />
         
-        {/* Spreadshirt container */}
-        <div 
-          id="spreadshirt-container" 
-          ref={spreadshirtContainerRef} 
-          className="w-full min-h-[600px] mt-8"
-        >
-          {/* The Spreadshirt shop will be loaded here */}
-          <div className="flex justify-center items-center py-12">
-            <div className="animate-pulse flex flex-col items-center">
-              <ShoppingBag className="h-12 w-12 text-muted mb-4" />
-              <p className="text-muted">Loading merchandise store...</p>
-            </div>
+        {/* Coming soon display instead of broken integration */}
+        <div className="bg-muted/30 rounded-lg p-12 mt-8 flex flex-col items-center justify-center">
+          <ShoppingBag className="h-16 w-16 text-muted-foreground mb-4" />
+          <h2 className="text-2xl font-semibold mb-2">Shop Coming Soon</h2>
+          <p className="text-muted-foreground mb-6 max-w-2xl text-center">
+            Our merchandise store is currently being set up. Soon you'll be able to purchase 
+            items that show your support for political accountability and the rule of law.
+          </p>
+          
+          {/* Preview of upcoming products */}
+          <div className="grid md:grid-cols-2 gap-6 w-full max-w-3xl mt-8">
+            {products.map(product => (
+              <div key={product.id} className="bg-background rounded-lg p-6 shadow-sm border">
+                <h3 className="font-medium text-lg">{product.name}</h3>
+                <p className="text-primary font-bold my-2">{product.price}</p>
+                <p className="text-muted-foreground text-sm">{product.description}</p>
+                <Button disabled className="mt-4 w-full">Coming Soon</Button>
+              </div>
+            ))}
           </div>
+          
+          <p className="mt-8 text-sm text-muted-foreground">
+            If you'd like to be notified when our shop launches, sign up for our newsletter.
+          </p>
+          
+          <Link href="/">
+            <Button variant="outline" className="mt-4">
+              Return to Home
+            </Button>
+          </Link>
+        </div>
+        
+        {/* Note about where the shop will be integrated */}
+        <div className="mt-8 text-center">
+          <p className="text-sm text-muted-foreground italic">
+            Note: Our Spreadshirt shop integration will appear here once it's properly configured.
+            You'll be able to browse and purchase items directly on this page.
+          </p>
         </div>
       </div>
     </div>
