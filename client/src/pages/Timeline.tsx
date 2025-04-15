@@ -410,8 +410,13 @@ export default function Timeline() {
     );
   };
 
-  // Filter events based on active categories (future feature - for now, show all)
-  const filteredEvents = sortedEvents;
+  // Filter events based on active categories
+  const filteredEvents = sortedEvents.filter(event => 
+    // If no filters are active, show all events
+    activeFilters.length === 0 || 
+    // Otherwise, only show events that match the active filters
+    activeFilters.includes(event.category)
+  );
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -423,10 +428,43 @@ export default function Timeline() {
         
         <div className="flex flex-wrap gap-2 mb-6 justify-center">
           {Object.entries(categories).map(([key, value]) => (
-            <Badge key={key} variant="outline" className={categoryColors[key as keyof typeof categoryColors]}>
+            <Badge 
+              key={key} 
+              variant={activeFilters.includes(key) ? "default" : "outline"} 
+              className={`cursor-pointer ${categoryColors[key as keyof typeof categoryColors]} ${
+                activeFilters.includes(key) ? 'ring-2 ring-offset-2 ring-offset-background' : ''
+              }`}
+              onClick={() => toggleFilter(key)}
+            >
               {value}
+              {activeFilters.includes(key) && (
+                <span className="ml-1">✓</span>
+              )}
             </Badge>
           ))}
+        </div>
+        
+        {activeFilters.length > 0 && (
+          <div className="text-center mb-4">
+            <button 
+              onClick={() => setActiveFilters([])} 
+              className="text-sm text-blue-600 hover:underline"
+            >
+              Clear filters
+            </button>
+          </div>
+        )}
+        
+        <div className="flex justify-between items-center mb-4">
+          <div className="text-sm text-muted-foreground">
+            Showing {filteredEvents.length} of {events.length} events
+          </div>
+          
+          {filteredEvents.length !== events.length && (
+            <div className="text-sm text-muted-foreground">
+              {activeFilters.map(filter => categories[filter as keyof typeof categories]).join(', ')}
+            </div>
+          )}
         </div>
         
         <Separator className="mb-6" />
