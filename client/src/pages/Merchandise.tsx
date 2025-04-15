@@ -9,13 +9,7 @@ export default function Merchandise() {
   const [scriptLoaded, setScriptLoaded] = useState(false);
   
   useEffect(() => {
-    // Remove any existing script to avoid duplicates
-    const existingScript = document.getElementById('spreadshirt-script');
-    if (existingScript) {
-      existingScript.remove();
-    }
-    
-    // Set Spreadshirt configuration
+    // Set Spreadshirt configuration first
     window.spread_shop_config = {
       shopName: 'impeachdon',
       locale: 'us_US',
@@ -23,7 +17,7 @@ export default function Merchandise() {
       baseId: 'myShop'
     };
     
-    // Create script element
+    // Create script element - create a new one each time, safer than removing
     const script = document.createElement('script');
     script.id = 'spreadshirt-script';
     script.src = 'https://impeachdon.myspreadshop.com/shopfiles/shopclient/shopclient.nocache.js';
@@ -46,13 +40,23 @@ export default function Merchandise() {
     // Add script to document
     document.body.appendChild(script);
     
-    // Cleanup on component unmount
+    // Safe cleanup on component unmount
     return () => {
-      if (document.getElementById('spreadshirt-script')) {
-        document.getElementById('spreadshirt-script')?.remove();
+      try {
+        // Only try to remove it if it exists and is in the document
+        const existingScript = document.getElementById('spreadshirt-script');
+        if (existingScript && existingScript.parentNode) {
+          existingScript.parentNode.removeChild(existingScript);
+        }
+      } catch (e) {
+        console.error('Error cleaning up script:', e);
       }
-      // @ts-ignore
-      delete window.spread_shop_config;
+      
+      // Cleanup global configuration
+      if (window.spread_shop_config) {
+        // @ts-ignore
+        delete window.spread_shop_config;
+      }
     };
   }, []);
 
