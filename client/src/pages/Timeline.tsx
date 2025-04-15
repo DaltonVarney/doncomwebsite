@@ -10,6 +10,8 @@ import { Separator } from "@/components/ui/separator";
 import { Link } from "wouter";
 import { FixedSizeList as List } from 'react-window';
 import { useRef, useState, useEffect } from "react";
+// Import custom styles for timeline
+import '../styles/timeline.css';
 
 // Define the shape of an event
 interface TimelineEvent {
@@ -22,6 +24,7 @@ interface TimelineEvent {
 export default function Timeline() {
   // State to track window dimensions
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
+  const [activeFilters, setActiveFilters] = useState<string[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
   
   // Setup container dimensions measurement
@@ -44,6 +47,17 @@ export default function Timeline() {
     // Cleanup
     return () => window.removeEventListener('resize', updateDimensions);
   }, []);
+  
+  // Handle filter toggling
+  const toggleFilter = (category: string) => {
+    setActiveFilters(prevFilters => {
+      if (prevFilters.includes(category)) {
+        return prevFilters.filter(f => f !== category);
+      } else {
+        return [...prevFilters, category];
+      }
+    });
+  };
 
   // Categorizing impeachable events
   const categories = {
@@ -333,11 +347,11 @@ export default function Timeline() {
   );
 
   // Event card renderer - used by the virtualized list
-  const EventCard = ({ index, style }: { index: number, style: React.CSSProperties }) => {
-    const event = sortedEvents[index];
+  const EventCard = ({ index, style, data }: { index: number, style: React.CSSProperties, data: TimelineEvent[] }) => {
+    const event = data[index];
     return (
       <div style={{ ...style, paddingBottom: '1.5rem' }}>
-        <Card className="relative overflow-hidden">
+        <Card className="relative overflow-hidden timeline-card-animate" style={{ animationDelay: `${index * 0.05}s` }}>
           <div 
             className={`absolute top-0 left-0 w-1 h-full ${
               event.category === 'abuse' ? 'bg-red-500' :
@@ -429,8 +443,9 @@ export default function Timeline() {
               height={dimensions.height || 600}
               width={dimensions.width || 800}
               itemCount={filteredEvents.length}
-              itemSize={300} // Average height of each item
-              overscanCount={3} // Number of items to render outside of the visible area
+              itemSize={350} // Adjusted height for cards
+              overscanCount={5} // Increased number of items to render outside of the visible area for smoother scrolling
+              itemData={filteredEvents} // Pass the data directly to the list
             >
               {EventCard}
             </List>
