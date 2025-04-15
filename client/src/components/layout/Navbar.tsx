@@ -17,10 +17,10 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const evidenceLinks = [
-    { href: "/evidence/abuse-of-power", label: "Abuse of Power" },
-    { href: "/evidence/obstruction-of-justice", label: "Obstruction of Justice" },
-    { href: "/evidence/financial-misconduct", label: "Financial Misconduct" },
-    { href: "/evidence/january-6th", label: "January 6th" },
+    { href: "/evidence/abuseofpower", label: "Abuse of Power" },
+    { href: "/evidence/obstructionofjustice", label: "Obstruction of Justice" },
+    { href: "/evidence/financialmisconduct", label: "Financial Misconduct" },
+    { href: "/evidence/january6th", label: "January 6th" },
   ];
 
   return (
@@ -88,6 +88,18 @@ export default function Navbar() {
                     <Link href="/faq">FAQ</Link>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
+
+                <NavigationMenuItem>
+                  <NavigationMenuLink 
+                    asChild
+                    className={cn(
+                      "px-4 py-2 hover:text-accent-foreground",
+                      location === "/merchandise" && "font-semibold"
+                    )}
+                  >
+                    <Link href="/merchandise">Merchandise</Link>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
               </NavigationMenuList>
             </NavigationMenu>
           </div>
@@ -148,6 +160,16 @@ export default function Navbar() {
                 onClick={() => window.location.href = '/faq'}
               >
                 FAQ
+              </div>
+              
+              <div 
+                className={cn(
+                  "px-4 py-2 hover:bg-primary-foreground/10 rounded cursor-pointer",
+                  location === "/merchandise" && "font-semibold"
+                )}
+                onClick={() => window.location.href = '/merchandise'}
+              >
+                Merchandise
               </div>
             </div>
           </div>
