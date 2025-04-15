@@ -5,12 +5,46 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Link } from "wouter";
+import { FixedSizeList as List } from 'react-window';
+import { useRef, useState, useEffect } from "react";
+
+// Define the shape of an event
+interface TimelineEvent {
+  date: string;
+  title: string;
+  description: string;
+  category: string;
+}
 
 export default function Timeline() {
+  // State to track window dimensions
+  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
+  const containerRef = useRef<HTMLDivElement>(null);
+  
+  // Setup container dimensions measurement
+  useEffect(() => {
+    const updateDimensions = () => {
+      if (containerRef.current) {
+        setDimensions({
+          width: containerRef.current.offsetWidth,
+          height: window.innerHeight * 0.7, // 70% of viewport height
+        });
+      }
+    };
+    
+    // Initial measurement
+    updateDimensions();
+    
+    // Update on resize
+    window.addEventListener('resize', updateDimensions);
+    
+    // Cleanup
+    return () => window.removeEventListener('resize', updateDimensions);
+  }, []);
+
   // Categorizing impeachable events
   const categories = {
     abuse: "Abuse of Power",
@@ -294,7 +328,76 @@ export default function Timeline() {
   ];
 
   // Sort events by date (chronologically)
-  events.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+  const sortedEvents = [...events].sort((a, b) => 
+    new Date(a.date).getTime() - new Date(b.date).getTime()
+  );
+
+  // Event card renderer - used by the virtualized list
+  const EventCard = ({ index, style }: { index: number, style: React.CSSProperties }) => {
+    const event = sortedEvents[index];
+    return (
+      <div style={{ ...style, paddingBottom: '1.5rem' }}>
+        <Card className="relative overflow-hidden">
+          <div 
+            className={`absolute top-0 left-0 w-1 h-full ${
+              event.category === 'abuse' ? 'bg-red-500' :
+              event.category === 'obstruction' ? 'bg-blue-500' :
+              event.category === 'financial' ? 'bg-green-500' :
+              event.category === 'january6' ? 'bg-purple-500' :
+              'bg-gray-500'
+            }`}
+          ></div>
+          <CardHeader>
+            <div className="flex justify-between items-start">
+              <div>
+                <CardTitle>{event.date}</CardTitle>
+                <CardDescription className="text-lg font-medium mt-1">{event.title}</CardDescription>
+              </div>
+              <Badge variant="outline" className={categoryColors[event.category as keyof typeof categoryColors]}>
+                {categories[event.category as keyof typeof categories]}
+              </Badge>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <p className="text-muted-foreground">{event.description}</p>
+            
+            {/* Link to related evidence page if available */}
+            {event.category === 'abuse' && (
+              <div className="mt-4">
+                <Link to="/evidence/abuse-of-power" className="text-sm text-blue-600 hover:underline">
+                  View related evidence →
+                </Link>
+              </div>
+            )}
+            {event.category === 'obstruction' && (
+              <div className="mt-4">
+                <Link to="/evidence/obstruction-of-justice" className="text-sm text-blue-600 hover:underline">
+                  View related evidence →
+                </Link>
+              </div>
+            )}
+            {event.category === 'financial' && (
+              <div className="mt-4">
+                <Link to="/evidence/financial-misconduct" className="text-sm text-blue-600 hover:underline">
+                  View related evidence →
+                </Link>
+              </div>
+            )}
+            {event.category === 'january6' && (
+              <div className="mt-4">
+                <Link to="/evidence/january-6th" className="text-sm text-blue-600 hover:underline">
+                  View related evidence →
+                </Link>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    );
+  };
+
+  // Filter events based on active categories (future feature - for now, show all)
+  const filteredEvents = sortedEvents;
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -314,65 +417,25 @@ export default function Timeline() {
         
         <Separator className="mb-6" />
         
-        <ScrollArea className="h-[600px] rounded-md border p-4">
-          <div className="space-y-8">
-            {events.map((event, index) => (
-              <Card key={index} className="relative overflow-hidden">
-                <div className={`absolute top-0 left-0 w-1 h-full ${
-                  event.category === 'abuse' ? 'bg-red-500' :
-                  event.category === 'obstruction' ? 'bg-blue-500' :
-                  event.category === 'financial' ? 'bg-green-500' :
-                  event.category === 'january6' ? 'bg-purple-500' :
-                  'bg-gray-500'
-                }`}></div>
-                <CardHeader>
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <CardTitle>{event.date}</CardTitle>
-                      <CardDescription className="text-lg font-medium mt-1">{event.title}</CardDescription>
-                    </div>
-                    <Badge variant="outline" className={categoryColors[event.category as keyof typeof categoryColors]}>
-                      {categories[event.category as keyof typeof categories]}
-                    </Badge>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{event.description}</p>
-                  
-                  {/* Link to related evidence page if available */}
-                  {event.category === 'abuse' && (
-                    <div className="mt-4">
-                      <Link to="/evidence/abuse-of-power" className="text-sm text-blue-600 hover:underline">
-                        View related evidence →
-                      </Link>
-                    </div>
-                  )}
-                  {event.category === 'obstruction' && (
-                    <div className="mt-4">
-                      <Link to="/evidence/obstruction-of-justice" className="text-sm text-blue-600 hover:underline">
-                        View related evidence →
-                      </Link>
-                    </div>
-                  )}
-                  {event.category === 'financial' && (
-                    <div className="mt-4">
-                      <Link to="/evidence/financial-misconduct" className="text-sm text-blue-600 hover:underline">
-                        View related evidence →
-                      </Link>
-                    </div>
-                  )}
-                  {event.category === 'january6' && (
-                    <div className="mt-4">
-                      <Link to="/evidence/january-6th" className="text-sm text-blue-600 hover:underline">
-                        View related evidence →
-                      </Link>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </ScrollArea>
+        {/* Container for the virtualized list */}
+        <div 
+          ref={containerRef} 
+          className="rounded-md border overflow-hidden"
+          style={{ height: dimensions.height || 600 }}
+        >
+          {dimensions.width > 0 && (
+            <List
+              className="timeline-list p-4"
+              height={dimensions.height || 600}
+              width={dimensions.width || 800}
+              itemCount={filteredEvents.length}
+              itemSize={300} // Average height of each item
+              overscanCount={3} // Number of items to render outside of the visible area
+            >
+              {EventCard}
+            </List>
+          )}
+        </div>
       </div>
     </div>
   );
