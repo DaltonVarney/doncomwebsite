@@ -28,7 +28,10 @@ export default function Navbar() {
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo - Don't use nested <a> tags */}
-          <div className="flex items-center" onClick={() => window.location.href = '/'}>
+          <div
+            className="flex items-center"
+            onClick={() => (window.location.href = "/")}
+          >
             <div className="text-2xl font-bold bg-gradient-to-r from-red-400 to-blue-500 bg-clip-text text-transparent cursor-pointer">
               Impeachment Watch
             </div>
@@ -40,11 +43,11 @@ export default function Navbar() {
               <NavigationMenuList>
                 <NavigationMenuItem>
                   {/* Use forwardRef pattern to avoid nested <a> tags */}
-                  <NavigationMenuLink 
+                  <NavigationMenuLink
                     asChild
                     className={cn(
                       "px-4 py-2 hover:text-accent-foreground",
-                      location === "/" && "font-semibold"
+                      location === "/" && "font-semibold",
                     )}
                   >
                     <Link href="/">Home</Link>
@@ -53,11 +56,11 @@ export default function Navbar() {
 
                 {evidenceLinks.map((link) => (
                   <NavigationMenuItem key={link.href}>
-                    <NavigationMenuLink 
+                    <NavigationMenuLink
                       asChild
                       className={cn(
                         "px-4 py-2 hover:text-accent-foreground",
-                        location === link.href && "font-semibold"
+                        location === link.href && "font-semibold",
                       )}
                     >
                       <Link href={link.href}>{link.label}</Link>
@@ -66,11 +69,11 @@ export default function Navbar() {
                 ))}
 
                 <NavigationMenuItem>
-                  <NavigationMenuLink 
+                  <NavigationMenuLink
                     asChild
                     className={cn(
                       "px-4 py-2 hover:text-accent-foreground",
-                      location === "/timeline" && "font-semibold"
+                      location === "/timeline" && "font-semibold",
                     )}
                   >
                     <Link href="/timeline">Timeline</Link>
@@ -78,11 +81,11 @@ export default function Navbar() {
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
-                  <NavigationMenuLink 
+                  <NavigationMenuLink
                     asChild
                     className={cn(
                       "px-4 py-2 hover:text-accent-foreground",
-                      location === "/faq" && "font-semibold"
+                      location === "/faq" && "font-semibold",
                     )}
                   >
                     <Link href="/faq">FAQ</Link>
@@ -90,14 +93,14 @@ export default function Navbar() {
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
-                  <NavigationMenuLink 
+                  <NavigationMenuLink
                     asChild
                     className={cn(
                       "px-4 py-2 hover:text-accent-foreground",
-                      location === "/merchandise" && "font-semibold"
+                      location === "/merchandise" && "font-semibold",
                     )}
                   >
-                    <Link href="/merchandise">Merchandise</Link>
+                    <Link href="/merchandise">Store</Link>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
               </NavigationMenuList>
@@ -110,7 +113,11 @@ export default function Navbar() {
             className="md:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {isMenuOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
           </Button>
         </div>
 
@@ -119,57 +126,57 @@ export default function Navbar() {
           <div className="md:hidden py-4">
             <div className="flex flex-col space-y-4">
               {/* Use onClick handler instead of nested <a> tags */}
-              <div 
+              <div
                 className={cn(
                   "px-4 py-2 hover:bg-primary-foreground/10 rounded cursor-pointer",
-                  location === "/" && "font-semibold"
+                  location === "/" && "font-semibold",
                 )}
-                onClick={() => window.location.href = '/'}
+                onClick={() => (window.location.href = "/")}
               >
                 Home
               </div>
-              
+
               {evidenceLinks.map((link) => (
-                <div 
-                  key={link.href} 
+                <div
+                  key={link.href}
                   className={cn(
                     "px-4 py-2 hover:bg-primary-foreground/10 rounded cursor-pointer",
-                    location === link.href && "font-semibold"
+                    location === link.href && "font-semibold",
                   )}
-                  onClick={() => window.location.href = link.href}
+                  onClick={() => (window.location.href = link.href)}
                 >
                   {link.label}
                 </div>
               ))}
-              
-              <div 
+
+              <div
                 className={cn(
                   "px-4 py-2 hover:bg-primary-foreground/10 rounded cursor-pointer",
-                  location === "/timeline" && "font-semibold"
+                  location === "/timeline" && "font-semibold",
                 )}
-                onClick={() => window.location.href = '/timeline'}
+                onClick={() => (window.location.href = "/timeline")}
               >
                 Timeline
               </div>
-              
-              <div 
+
+              <div
                 className={cn(
                   "px-4 py-2 hover:bg-primary-foreground/10 rounded cursor-pointer",
-                  location === "/faq" && "font-semibold"
+                  location === "/faq" && "font-semibold",
                 )}
-                onClick={() => window.location.href = '/faq'}
+                onClick={() => (window.location.href = "/faq")}
               >
                 FAQ
               </div>
-              
-              <div 
+
+              <div
                 className={cn(
                   "px-4 py-2 hover:bg-primary-foreground/10 rounded cursor-pointer",
-                  location === "/merchandise" && "font-semibold"
+                  location === "/merchandise" && "font-semibold",
                 )}
-                onClick={() => window.location.href = '/merchandise'}
+                onClick={() => (window.location.href = "/merchandise")}
               >
-                Merchandise
+                Store
               </div>
             </div>
           </div>

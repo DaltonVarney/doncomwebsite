@@ -425,6 +425,13 @@ export default function Timeline() {
         "Trump has implemented non-sensical and confusing Tariff policy on every country the United States conducts trade with, including Allies and countries with existing trade agreements. These actions caused one of the steepest drop in stock market value and a corresponding selloff of US Bonds, contributing to Recession worries and lack of consumer confidence.",
       category: "financial",
     },
+    {
+      date: "April 14, 2025",
+      title: "Deportation of Legal Residents and Ignoring Due Process",
+      description:
+        "Kilmar Abrego Garcia, a legally residing Salvadoran national in Maryland, was mistakenly deported to El Salvador due to an administrative error by U.S. Immigration and Customs Enforcement (ICE). Despite a court order protecting him from removal, he was detained in El Salvador’s Terrorism Confinement Center, accused of gang affiliations without formal charges. On April 10, the U.S. Supreme Court ordered the Trump administration to “facilitate” his return, emphasizing the judiciary’s role in safeguarding individual rights. Howeve, the administration has resisted compliance, arguing that foreign policy decisions lie solely with the executive branch. El Salvador’s President Nayib Bukele has also refused to release Abrego Garcia, labeling him a “terrorist” and rejecting proposals for his repatriation. ",
+      category: "abuse",
+    },
   ];
 
   // Sort events by date (chronologically)
